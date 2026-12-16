@@ -1,0 +1,38 @@
+@strapiUrl = http://localhost:1337
+
+### Auth - inscription (à lancer une seule fois)
+POST {{strapiUrl}}/api/auth/local/register
+Content-Type: application/json
+
+{ "username": "thomas", "email": "thomas@exemple.com", "password": "azerty1234" }
+
+### Auth - login (récupère le JWT)
+# @name login
+POST {{strapiUrl}}/api/auth/local
+Content-Type: application/json
+
+{ "identifier": "alexandre@exemple.com", "password": "azerty1234" }
+
+### Auth - récupérer les infos de l'utilisateur connecté (JWT requis)
+GET {{strapiUrl}}/api/users/me
+Authorization: Bearer {{login.response.body.jwt}}
+
+###
+POST {{strapiUrl}}/api/user-permissions/roles
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.jwt}}
+
+{
+  "name": "admin",
+  "description": "Administrateur",
+  "permissions": [
+    {
+      "action": "plugin::users-permissions.users.find",
+      "subject": null
+    },
+    {
+      "action": "plugin::users-permissions.users.findOne",
+      "subject": null
+    }
+  ]
+}

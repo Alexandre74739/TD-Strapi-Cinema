@@ -1,0 +1,178 @@
+@tmdbToken = {{$dotenv TMDB_READ_ACCESS_TOKEN}}
+@strapiUrl = http://localhost:1337
+
+### TMDb - films populaires
+GET https://api.themoviedb.org/3/movie/popular?language=fr-FR&page=1
+Authorization: Bearer {{tmdbToken}}
+
+### TMDb - détails + casting (Fight Club)
+GET https://api.themoviedb.org/3/movie/550?language=fr-FR&append_to_response=credits
+Authorization: Bearer {{tmdbToken}}
+
+### === Acteurs créés ===
+
+### Acteur - Robert Downey Jr.
+POST {{strapiUrl}}/api/actors
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIzIiwic2Vzc2lvbklkIjoiZTJjNGM1Y2Q0ZjhiMjRmMzQ1MzU3MzU2OWQ5NjYxZDUiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk3NDE4MjUxLCJleHAiOjE3OTc0MTg4NTF9.9sBg0cN7F2iFhiqowhRyyQX_kHnrZrHqwrHYOu3fnoA
+
+{ "data": { "name": "Titi", "surname": "Downey Jr." } }
+
+### Acteur - Chris Evans
+POST {{strapiUrl}}/api/actors
+Content-Type: application/json
+
+{ "data": { "name": "Chris", "surname": "Evans" } }
+
+### Acteur - Chris Hemsworth
+POST {{strapiUrl}}/api/actors
+Content-Type: application/json
+
+{ "data": { "name": "Chris", "surname": "Hemsworth" } }
+
+### Acteur - Timothée Chalamet
+POST {{strapiUrl}}/api/actors
+Content-Type: application/json
+
+{ "data": { "name": "Timothée", "surname": "Chalamet" } }
+
+### Acteur - Zendaya
+POST {{strapiUrl}}/api/actors
+Content-Type: application/json
+
+{ "data": { "name": "Zendaya", "surname": "" } }
+
+### Acteur - Jason Momoa
+POST {{strapiUrl}}/api/actors
+Content-Type: application/json
+
+{ "data": { "name": "Jason", "surname": "Momoa" } }
+
+### Acteur - Tom Rhys Harries
+POST {{strapiUrl}}/api/actors
+Content-Type: application/json
+
+{ "data": { "name": "Tom", "surname": "Rhys Harries" } }
+
+### Acteur - Naomi Ackie
+POST {{strapiUrl}}/api/actors
+Content-Type: application/json
+
+{ "data": { "name": "Naomi", "surname": "Ackie" } }
+
+### Acteur - Eddie Marsan
+POST {{strapiUrl}}/api/actors
+Content-Type: application/json
+
+{ "data": { "name": "Eddie", "surname": "Marsan" } }
+
+### Acteur - Edward Norton
+POST {{strapiUrl}}/api/actors
+Content-Type: application/json
+
+{ "data": { "name": "Edward", "surname": "Norton" } }
+
+### Acteur - Brad Pitt
+POST {{strapiUrl}}/api/actors
+Content-Type: application/json
+
+{ "data": { "name": "Brad", "surname": "Pitt" } }
+
+### Acteur - Helena Bonham Carter
+POST {{strapiUrl}}/api/actors
+Content-Type: application/json
+
+{ "data": { "name": "Helena", "surname": "Bonham Carter" } }
+
+### Acteur - Christian Bale
+POST {{strapiUrl}}/api/actors
+Content-Type: application/json
+
+{ "data": { "name": "Christian", "surname": "Bale" } }
+
+### Acteur - Heath Ledger
+POST {{strapiUrl}}/api/actors
+Content-Type: application/json
+
+{ "data": { "name": "Heath", "surname": "Ledger" } }
+
+### Acteur - Aaron Eckhart
+POST {{strapiUrl}}/api/actors
+Content-Type: application/json
+
+{ "data": { "name": "Aaron", "surname": "Eckhart" } }
+
+### === Films créés (remplacer les documentId par ceux renvoyés par les requêtes acteurs ci-dessus) ===
+
+### Film 1 - Avengers : Doomsday
+POST {{strapiUrl}}/api/movies
+Content-Type: application/json
+
+{
+  "data": {
+    "title": "Avengers : Doomsday",
+    "description": "Les Avengers, les Wakandais, les Quatre Fantastiques, les New Avengers et les X-Men, tous héros issus de trois univers distincts se retrouvent sur une trajectoire de collision mortelle et font face à une menace existentielle sans précédent.",
+    "releaseDate": "2026-12-15",
+    "director": "Anthony Russo",
+    "actors": ["gkt748x27xq3hq402uwx74xd", "cjlnynx669fo1ojpnog61th1", "qro13ocxyxay4thkor2aipcc"]
+  }
+}
+
+### Film 2 - Dune : Troisième partie
+POST {{strapiUrl}}/api/movies
+Content-Type: application/json
+
+{
+  "data": {
+    "title": "Dune : Troisième partie",
+    "description": "L'empereur Paul Atreides fait face aux retombées de son ascension au pouvoir alors que des complots politiques et une guerre sainte à l'échelle de la galaxie mettent en danger l'avenir que lui seul peut voir.",
+    "releaseDate": "2026-12-15",
+    "director": "Denis Villeneuve",
+    "actors": ["linh7cyr172h41hytb1x9nvm", "miclo06yrm058nlvjz2y3la0", "ztv178nymxq239abpcjarw6x"]
+  }
+}
+
+### Film 3 - Clayface
+POST {{strapiUrl}}/api/movies
+Content-Type: application/json
+
+{
+  "data": {
+    "title": "Clayface",
+    "description": "L'ascension fulgurante de Matt Hagen, de gamin des rues de Gotham à star hollywoodienne, est brutalement interrompue lorsqu'un baron du crime le laisse pour mort.",
+    "releaseDate": "2026-10-19",
+    "director": "James Watkins",
+    "actors": ["e5m7jmfog9qaq01v4sknq1ni", "fmfixd6usbbnrgmuwy7rawu3", "zk9l10bmj6b1or003bxt6pwh"]
+  }
+}
+
+### Film 4 - Fight Club
+POST {{strapiUrl}}/api/movies
+Content-Type: application/json
+
+{
+  "data": {
+    "title": "Fight Club",
+    "description": "Le narrateur, sans identité précise, vit seul, travaille seul, dort seul, mange seul ses plateaux-repas pour une personne comme beaucoup d'autres personnes de sa génération.",
+    "releaseDate": "1999-10-15",
+    "director": "David Fincher",
+    "actors": ["l7kmcn9ehx7clzvtnwipwxgr", "npczixosergiyevsp6ii80ms", "hwqf27y14ikkx5c007eo437r"]
+  }
+}
+
+### Film 5 - The Dark Knight
+POST {{strapiUrl}}/api/movies
+Content-Type: application/json
+
+{
+  "data": {
+    "title": "The Dark Knight : Le Chevalier noir",
+    "description": "Batman aborde une phase décisive de sa guerre contre le crime à Gotham City. Avec l'aide du lieutenant de police Jim Gordon et du nouveau procureur Harvey Dent.",
+    "releaseDate": "2008-07-16",
+    "director": "Christopher Nolan",
+    "actors": ["tp8f54okscoq059l95qlykto", "axg3jzegcuutdsgiyrydhca4", "denfhcf959d8cuzr9jjyelh1"]
+  }
+}
+
+### Vérification - tous les films avec leurs acteurs
+GET {{strapiUrl}}/api/movies?populate=actors
